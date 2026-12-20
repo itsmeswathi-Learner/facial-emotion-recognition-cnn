@@ -1,0 +1,16 @@
+fer2013_data/
+fer-app/cloudflared.exe
+fer-app/dist.zip
+fer-app/dist/
+node_modules/
+*.exe
+fer-app/*.log
+fer-app/tunnel_url.txt
+fer-app/build_log.txt
+fer-app/share_log.txt
+outputs/logs/tensorboard/
+.vercel/
+.gradio/
+__pycache__/
+*.pyc
+.env

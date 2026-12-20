@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Workflow Diagram</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f8f9fa; 
+            margin: 0; 
+            padding: 40px; 
+            display: flex;
+            justify-content: center;
+        }
+        .container { 
+            background-color: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
+            max-width: 800px; 
+            width: 100%;
+            text-align: center; 
+        }
+        h1 { color: #2c3e50; margin-bottom: 20px; }
+        .mermaid { 
+            text-align: center; 
+            margin-top: 20px; 
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>System Workflow Diagram</h1>
+        
+        <div class="mermaid">
+            graph LR
+                classDef purple fill:#5c4f82,stroke:#fff,stroke-width:2px,color:#fff,rx:15,ry:15
+                classDef blue fill:#416fb9,stroke:#fff,stroke-width:2px,color:#fff,rx:15,ry:15
+                classDef lightblue fill:#368bc1,stroke:#fff,stroke-width:2px,color:#fff,rx:15,ry:15
+                classDef olive fill:#9ba067,stroke:#fff,stroke-width:2px,color:#fff,rx:15,ry:15
+                classDef teal fill:#4c9e88,stroke:#fff,stroke-width:2px,color:#fff,rx:15,ry:15
+                classDef lightpurple fill:#8f7296,stroke:#fff,stroke-width:2px,color:#fff,rx:15,ry:15
+
+                A["Step 1: Capture live video<br>using webcam"]:::purple
+                B["Step 2: Detect face using<br>OpenCV"]:::blue
+                C["Step 3: Preprocess image<br>(resize, normalize)"]:::lightblue
+                D["Step 4: Calculate phone<br>usage duration"]:::olive
+                E["Step 5: CNN model predicts<br>emotion"]:::teal
+                F["Step 6: Detect face<br>using OpenCV"]:::lightpurple
+
+                A --> B
+                B --> C
+                C --> D
+                D --> E
+                E --> F
+                F --> A
+        </div>
+        
+    </div>
+</body>
+</html>

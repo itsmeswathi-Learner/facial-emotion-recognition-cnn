@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>System Architecture Diagram</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f8f9fa; 
+            margin: 0; 
+            padding: 40px; 
+            display: flex;
+            justify-content: center;
+        }
+        .container { 
+            background-color: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
+            max-width: 1000px; 
+            width: 100%;
+            text-align: center; 
+        }
+        h1 { color: #2c3e50; margin-bottom: 10px; }
+        p.subtitle { color: #7f8c8d; margin-bottom: 40px; font-size: 1.1em;}
+        .mermaid { 
+            text-align: center; 
+            margin-top: 20px; 
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        .instructions { 
+            margin-top: 40px; 
+            padding-top: 20px; 
+            border-top: 1px solid #ebebeb; 
+            color: #555; 
+            text-align: left;
+        }
+        button { 
+            background-color: #3498db; 
+            color: white; 
+            padding: 12px 24px; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            font-weight: 600;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        button:hover { background-color: #2980b9; }
+        
+        /* Print styles to ensure the diagram looks good when saved to PDF */
+        @media print {
+            body { background-color: white; padding: 0; }
+            .container { box-shadow: none; max-width: 100%; border: none; }
+            .instructions, button { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Facial Emotion Recognition Framework</h1>
+        <p class="subtitle">Complete System Architecture Diagram</p>
+        
+        <div class="mermaid">
+            graph TD
+            %% Styling definitions
+            classDef offline fill:#f8f9fa,stroke:#ced4da,stroke-width:2px,color:#495057
+            classDef web fill:#e3f2fd,stroke:#64b5f6,stroke-width:2px,color:#0d47a1
+            classDef dl fill:#e8f5e9,stroke:#81c784,stroke-width:2px,color:#1b5e20
+            classDef ui fill:#fff3e0,stroke:#ffb74d,stroke-width:2px,color:#e65100
+
+            classDef detail fill:#ffffff,stroke:#bbb,stroke-dasharray: 5 5,color:#555,font-size:12px
+
+            A[FER2013 Dataset <br> 35,000+ Facial Images] --> B[Data Preprocessing & Augmentation]
+            B -.-> B1[Grayscale 48x48, Rescale 1/255 <br> Rotation, Zoom, Shift]:::detail
+            B1 --> C[VGG16 Backbone CNN<br>EmotionRecognition_SOTA]
+            
+            C -.-> C1[VGG16 Base Layers -> Flatten -> <br>Dense 512 -> Batch Norm -> Dropout -> <br>Dense 256 -> Softmax Output]:::detail
+            C1 --> D[Model Training & Validation]
+            
+            D -.-> D1[Adam Optimizer, LR Reduce, Early Stopping]:::detail
+            D1 --> E[Exported Model<br>TensorFlow.js format, .bin & .json]
+            
+            F((User Webcam<br>Browser Input)) --> G[React.js Frontend UI<br>Vite Build]
+            G --> H[Video Stream Processing<br>HTML5 Video Canvas]
+            H --> I{Deep Learning Inference Engine<br>TensorFlow.js WebGL}
+            
+            I --> J[Face Detection<br>face-api.js]
+            J -.-> J1[Detecting Bounding Boxes & Landmarks]:::detail
+            
+            I --> K[Mobile/Distraction Detection<br>COCO-SSD]
+            K -.-> K1[Object Detection scanning for 'Cell phone']:::detail
+            
+            J1 --> L[Emotion Classification Network]
+            E -.->|Loads Weights Locally| L
+            L -.-> L1[Classifies: Angry, Disgust, Fear, <br>Happy, Sad, Surprise, Neutral]:::detail
+            
+            L1 --> M[Predictive Analytics Hub<br>Recharts Visualization]
+            K1 --> M
+            
+            M --> N[Real-Time Emotion Dashboard<br>Interactive Timeline Graph]
+            M --> O[Confusion Matrix & Accuracy UI<br>Model Evaluation Metrics]
+            M --> P[Mobile Distraction Alerts<br>Warning UI Overlays]
+            
+            class A,B,C,D,E offline
+            class F,G,H,N,O,P ui
+            class I,J,K,L web
+            class M dl
+        </div>
+        
+        <div class="instructions">
+            <h3>How to save this diagram:</h3>
+            <ul>
+                <li><strong>Export as PDF:</strong> Click the button below to easily save this entire view as a PDF file.</li>
+                <li><strong>Save as Image:</strong> You can take a screenshot of the diagram, or simply right-click the diagram and select "Save image as..." (if your browser supports SVG export).</li>
+            </ul>
+            <button onclick="window.print()">Export Diagram to PDF</button>
+        </div>
+    </div>
+</body>
+</html>
