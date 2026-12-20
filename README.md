@@ -1,81 +1,102 @@
-# 🎭 Facial Emotion Recogniser & Intelligence Hub
+# 🎭 Real-Time Facial Emotion Recognition using Deep Learning
 
-![Status](https://img.shields.io/badge/Status-Active-brightgreen)
-![React](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-blue)
-![TensorFlow.js](https://img.shields.io/badge/AI-TensorFlow.js-orange)
+**A deep learning system that reads a live webcam feed, recognises 7 human emotions in real time, and flags mobile phone use for online exam proctoring.**
 
-A real-time Deep CNN-based Facial Emotion Recognition framework embedded within a fast, interactive web application. This platform identifies 7 universal human emotions instantly from a live camera feed while simultaneously monitoring for mobile phone usage/distraction.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?logo=tensorflow&logoColor=white)
+![Keras](https://img.shields.io/badge/Keras-D00000?logo=keras&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?logo=opencv&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Published](https://img.shields.io/badge/Published-IJRASET-brightgreen)
 
-### 🔗 Live Demo
-Access the globally deployed application here: **[Facial Emotion Detection Public App](https://facial-emotion-detection-public-v2.vercel.app/)** *(No login required, works on laptops, desktops, and mobile browsers)*
+🔗 **[Try the live demo](https://facial-emotion-detection-public-v2.vercel.app/)** (no login, works in your browser, allow camera access)
+📄 **Published paper:** International Journal for Research in Applied Science & Engineering Technology (IJRASET), Paper ID **IJRASET80520**
 
-## ✨ Key Features
-- **Real-Time Emotion Tracking:** Instantly classifies live webcam frames into Angry, Disgust, Fear, Happy, Sad, Surprise, or Neutral.
-- **Distraction & Mobile Usage Detection:** Alerts the user when a mobile phone is detected in the frame using COCO-SSD object detection.
-- **AI Intelligence Hub Dashboard:**
-  - **Emotion Insights Timeline:** A dynamically updating chart capturing the flow of emotions during the session.
-  - **Confusion Matrix & Accuracy Graph:** Evaluates the internal benchmark logic in a highly stylized UI.
-- **Privacy-First Processing:** 100% of the artificial intelligence logic runs directly inside your browser. No video streams are ever uploaded to a remote server.
+---
 
-## 📊 Model Results
-Trained on FER2013 (7 emotion classes) and evaluated on the 7,178-image test set: **about 61.8% test accuracy** (4,436 of 7,178 images correct). Happy, Neutral and Sad are recognised best; Disgust and Fear are hardest because FER2013 has far fewer examples of them.
+## Overview
+
+Recognising emotions from faces is hard: expressions are subtle, lighting changes, and datasets are noisy. This B.Tech final year project trains a deep learning model on the FER2013 dataset and wraps it in an application that works live from a webcam. It also adds mobile phone detection, so it can be used to monitor attention in online exams and classes.
+
+## Highlights
+
+- **7 emotions** recognised: Angry, Disgust, Fear, Happy, Sad, Surprise, Neutral
+- **About 61.8% test accuracy** on the 7,178-image FER2013 test set (trained on 28,709 images)
+- **Transfer learning** on a VGG16 backbone with data augmentation, compared against ResNet50 and EfficientNet-B0
+- **Real-time** face detection and emotion output from a live webcam
+- **Mobile phone detection** for proctoring and distraction monitoring
+- **Privacy-first web app:** the browser version runs fully on the user's device, and no video is uploaded
+- **Peer-reviewed publication** (IJRASET)
+
+## How It Works
+
+**1. Model training (Python)**
+FER2013 face images are augmented (rotation, shift, shear, zoom, flip) and used to train a Keras model built on a VGG16 backbone with Batch Normalization and Dropout layers. Training logs, the confusion matrix and the accuracy curves are saved.
+
+**2. Applications**
+- **Python app (`app.py`, Gradio):** loads the trained Keras model and uses OpenCV's Haar Cascade to detect faces and classify the emotion.
+- **Web app (`fer-app/`, React + TensorFlow.js):** runs in the browser using face-api.js for face and expression analysis and COCO-SSD for phone detection, with an emotion timeline dashboard.
+
+## Results
 
 | Confusion Matrix | Training History (30 epochs) |
 |---|---|
 | ![Confusion Matrix](confusion_matrix.png) | ![Training History](training_history.png) |
 
-## 🛠️ Technology Stack
-* **Web Framework:** React.js, Vite
-* **AI / ML Execution:** TensorFlow.js WebGL backend
-* **Facial Analysis:** face-api.js (Landmarks & bounding boxes)
-* **Object Detection:** COCO-SSD (Mobile detection)
-* **Styling & UI:** Custom CSS, Recharts (Data Visualization), Lucide Icons
-* **Deployment:** Vercel
+Happy, Neutral and Sad are recognised best. Disgust and Fear are hardest, because FER2013 has far fewer examples of them, and the model often confuses Fear with Angry, Sad and Surprise.
 
-## 🚀 Local Installation & Setup
-If you want to run this application locally on your own machine, follow these steps:
+## Tech Stack
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v16 or higher)
-- npm or yarn
+| Area | Tools |
+|---|---|
+| Model training | Python, TensorFlow, Keras, VGG16, scikit-learn, Matplotlib, Seaborn |
+| Computer vision | OpenCV (Haar Cascade face detection) |
+| Dataset | FER2013 (35,887 grayscale 48x48 images) |
+| Web app | React, Vite, TensorFlow.js, face-api.js, COCO-SSD, Recharts |
+| Python app | Gradio |
+| Deployment | Vercel |
 
-### Steps
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/itsmeswathi-Learner/facial-emotion-recognition-cnn.git
-   cd facial-emotion-recognition-cnn/fer-app
-   ```
+## Project Structure
 
-2. **Install all dependencies:**
-   ```bash
-   npm install
-   ```
+| Path | What it is |
+|---|---|
+| `train_model.py` | Trains and evaluates the emotion model |
+| `app.py` | Python app that runs the trained model |
+| `fer-app/` | React web app (the live demo) |
+| `models/` | Trained model file |
+| `confusion_matrix.png`, `training_history.png` | Evaluation results |
+| `project_documentation.md` | Full project report |
 
-3. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
+## Run It Locally
 
-4. **Open in Browser:** 
-   Navigate to `http://localhost:5173` in your web browser. Make sure you grant camera permissions!
+**Web app**
+```bash
+git clone https://github.com/itsmeswathi-Learner/facial-emotion-recognition-cnn.git
+cd facial-emotion-recognition-cnn/fer-app
+npm install
+npm run dev
+```
+Open `http://localhost:5173` and allow camera access. Needs [Node.js](https://nodejs.org/) v16 or higher.
 
-## 🧠 Offline Model Training (Optional)
-This project also includes offline Python scripts used to train the emotion model on the **FER2013** dataset.
-- `train_model.py`: The Keras training script (VGG16 backbone with Batch Normalization and Dropout layers).
-- The FER2013 dataset is not included in this repo because of its size. Download it from Kaggle and place it in `fer2013_data/train` and `fer2013_data/test`.
+**Python app**
+```bash
+pip install -r requirements.txt
+python app.py
+```
 
-## 📄 License & Usage
-This project is built for educational, research, and technical demonstration purposes. Suitable for integration into e-learning platforms, online proctoring, or driver monitoring systems.
+**Retrain the model**
+1. Download FER2013 (image folders version) from Kaggle.
+2. Place it in `fer2013_data/train` and `fer2013_data/test` (not included here because of its size).
+3. Run `python train_model.py`.
 
----
+## Core Code
 
-## 💻 Core Code Snippets
+<details>
+<summary><b>Click to view key code snippets</b></summary>
 
-### 1. Model Architecture (VGG16 Transfer Learning)
-The offline training model uses Keras and TensorFlow to build an emotion classifier on top of the VGG16 backbone:
-
+### Model architecture (VGG16 transfer learning)
 ```python
-# train_model.py - VGG16 transfer learning model
+# train_model.py
 base_model = tf.keras.applications.VGG16(
     input_shape=(IMG_SIZE, IMG_SIZE, 3),
     include_top=False,
@@ -100,11 +121,9 @@ model = models.Sequential([
 ])
 ```
 
-### 2. Real-Time Emotion Inference & Distraction Detection
-The React application (`App.jsx`) uses `face-api.js` for facial bounding boxes and `COCO-SSD` to detect mobile phones in the webcam feed.
-
+### Real-time inference and phone detection
 ```javascript
-// App.jsx - Real-Time AI Inference Loop
+// fer-app/src/App.jsx
 const dets = await faceapi.detectAllFaces(
     video,
     new faceapi.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.1 })
@@ -113,9 +132,6 @@ const dets = await faceapi.detectAllFaces(
 if (dets && dets.length > 0) {
     const rawExps = dets[0].expressions;
 
-    // Emotion Lock with EMA Smoothing...
-
-    // Robust Mobile Detection with COCO-SSD
     if (cocoSsdModel) {
         const predictions = await cocoSsdModel.detect(video);
         const hasPhone = predictions.some(p => p.class === 'cell phone' && p.score > 0.6);
@@ -124,47 +140,46 @@ if (dets && dets.length > 0) {
 }
 ```
 
-### 3. Emotion Temporal Smoothing (EMA)
-To prevent the UI from harshly flickering between emotions, the system applies an Exponential Moving Average (EMA) and dynamic threshold biasing to stabilize predictions:
-
+### Emotion smoothing (exponential moving average)
+Stops the output from flickering between emotions.
 ```javascript
-// App.jsx - EMA Smoothing Algorithm
-const alpha = 0.85; // Convergence rate
+const alpha = 0.85;
 const smoothed = {};
 
 EMOTION_KEYS.forEach(k => {
     let score = rawExps[k] || 0;
-    if (k === 'neutral') score *= 0.15; // Bias towards active emotions
-    if (k === 'sad' || k === 'angry') score *= 1.5; // Sensitivity boost
-
-    // Apply Exponential Moving Average
+    if (k === 'neutral') score *= 0.15;
+    if (k === 'sad' || k === 'angry') score *= 1.5;
     smoothed[k] = alpha * score + (1 - alpha) * (smoothRef.current[k] || 0);
 });
 smoothRef.current = smoothed;
 ```
 
-### 4. Eye Aspect Ratio (EAR) & Fatigue Monitoring
-The system uses facial landmarks from `face-api.js` to calculate the Eye Aspect Ratio (EAR), detecting blinks and assessing user fatigue in real-time without requiring external hardware.
-
+### Eye Aspect Ratio (blink and fatigue monitoring)
 ```javascript
-// App.jsx - EAR Calculation & Blink Detection
 const eyeEAR = eye =>
     (Math.hypot(eye[1].x - eye[5].x, eye[1].y - eye[5].y) +
      Math.hypot(eye[2].x - eye[4].x, eye[2].y - eye[4].y)) /
     (2 * Math.hypot(eye[0].x - eye[3].x, eye[0].y - eye[3].y));
 
-const lm = det.landmarks;
 const ear = (eyeEAR(lm.getLeftEye()) + eyeEAR(lm.getRightEye())) / 2;
-
-setBlinkData(p => {
-    let newCount = p.count;
-    // Threshold for closed eyes
-    if (ear < 0.22 && !blinkRef.current.isClosed) {
-        newCount++;
-        blinkRef.current.isClosed = true;
-    } else if (ear > 0.26) {
-        blinkRef.current.isClosed = false;
-    }
-    return { count: newCount };
-});
+// ear < 0.22 counts as a closed eye, ear > 0.26 as open
 ```
+
+</details>
+
+## Possible Improvements
+
+- Better accuracy on Fear and Disgust using class balancing and more data
+- Faster real-time performance on low-end devices
+- Combining face, voice and text for multimodal emotion recognition
+
+## Team and Publication
+
+Final year B.Tech project (Computer Science & Engineering, IoT), R.V.R. & J.C. College of Engineering, by **Swathi Lakshmi Gurram**, Vaishnavi Kowtarapu, Madhu Hasini and Srivaishnavi Barma.
+
+Published in IJRASET, Paper ID **IJRASET80520**.
+
+## License
+
+Built for educational and research purposes.
